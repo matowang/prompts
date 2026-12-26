@@ -6,6 +6,7 @@ These instructions guide a coding agent (Claude Code, Cursor, Codex, Gemini CLI,
 
 ## Operating Rules for the Coding Agent
 
+- **Reply in the user's preferred language.** Match the language the user writes in (or specifies in their instructions/preferences) for all explanations, questions, status summaries, and the Step 7 feature menu — even though this document is written in English. Keep CLI commands, file paths, code, and Slack API identifiers in English. If the user's opening message is only the English fetch line and their language isn't clear yet, switch immediately as soon as they reply in another language.
 - **Drive the workflow end-to-end.** Run commands yourself. Only ask the user to run a command when a step explicitly requires an interactive terminal (hidden secret input or browser-based provider login).
 - **Never handle secrets in chat or CLI arguments.** Never ask the user to paste API keys, tokens, or passwords into the conversation. Never pass secrets via flags like `--value`. Never read `.env` contents into context. If a user accidentally pastes a secret, do not repeat it — tell them to rotate it and use the secure prompt instead.
 - **Ask concise, high-signal questions.** Do not overwhelm the user with a wall of questions at once; keep discovery crisp and move quickly to a working agent.
@@ -136,7 +137,7 @@ Before scaffolding any files, ask the user concisely for the decisions below (gr
 
 1. **Agent Identity & Scope**
    - **Name & slash command:** e.g., `Atlas` / `/atlas` (ask for their preferred name and project directory).
-   - **Purpose & persona:** 1–2 sentences on what the agent should help with (used for the system prompt and `agent_description`, max 300 chars).
+   - **Purpose & persona:** 1–2 sentences on what the agent should help with (used for the system prompt and `agent_description`, max 300 chars). Match the user's preferred language for `agent_description` and `suggested_prompts`, and instruct the Slack agent's system prompt to reply in whatever language each teammate writes in by default (unless the user prefers a single fixed language).
    - **Where it responds:**
      - Dedicated home channel (every top-level message starts a thread), and/or
      - Direct Messages (Agent View), and/or
